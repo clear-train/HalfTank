@@ -1,12 +1,29 @@
 # HalfTank
 
-HalfTank is a native macOS menu bar app that keeps your AI subscription limits
-visible at a glance. It reads Codex account quota and, with the same rings,
-charts, and history, OpenCode Go limits.
-
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black)
 ![Swift](https://img.shields.io/badge/Swift-5-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
+HalfTank is a native macOS menu bar app that keeps your AI subscription limits
+visible at a glance. One menu bar icon follows Codex quota, OpenCode Go limits,
+and the prepaid balances of DeepSeek, OpenRouter, Moonshot, and SiliconFlow, with
+the same rings, history, and pace hints for all of them.
+
+> 中文简介：一个常驻菜单栏的额度看板，同时盯 Codex 的 5 小时/每周额度、OpenCode Go 的三档额度，以及 DeepSeek、OpenRouter、Moonshot、SiliconFlow 的账户余额。所有凭据只留在本机，不抓网页、不存 token。
+
+## Supported sources
+
+| Source | What the popover shows | Credential |
+| --- | --- | --- |
+| **Codex** | 5-hour and weekly windows, reset countdowns, banked resets, exhaustion projection, community reset estimate | Codex App Server, already signed in |
+| **OpenCode Go** | 5-hour, weekly, and monthly Go meters | The OpenCode CLI's own login, read-only |
+| **DeepSeek** | Prepaid balance in ¥ or $, optional budget ring | `DEEPSEEK_API_KEY` or the login keychain |
+| **OpenRouter** | Credit balance after usage, in $ | `OPENROUTER_API_KEY` or the login keychain |
+| **Moonshot** | Balance with cash and voucher split | `MOONSHOT_API_KEY` or the login keychain |
+| **SiliconFlow** | Balance with charged and granted split | `SILICONFLOW_API_KEY` or the login keychain |
+
+Every source except Codex is optional: remove it from Settings and its tab, its
+polling, and its menu bar entry disappear until you add it back.
 
 > [!NOTE]
 > HalfTank is an unofficial community project. It is not affiliated with or
@@ -50,13 +67,14 @@ upstream screenshots below are kept as-is so the lineage stays obvious.
 
 ## Preview
 
-The screenshots come from the upstream CodexMeter project. The layout is
-unchanged; only the app name and the new sections differ.
+The screenshots below come from the upstream CodexMeter project. HalfTank's
+account switcher, balance sections, and reset-credit guidance are newer than
+they are, so the images lag behind the current build.
 
 ### Menu Bar Popover
 
 <p align="center">
-  <img src="docs/images/codexmeter-menu-bar-popover.png" width="380" alt="HalfTank menu-bar popover showing five-hour and weekly quota, reset opportunities, quota history, and token activity">
+  <img src="docs/images/codexmeter-menu-bar-popover.png" width="380" alt="Upstream CodexMeter menu-bar popover showing five-hour and weekly quota, reset opportunities, quota history, and token activity">
 </p>
 
 ### Usage History
@@ -95,10 +113,9 @@ unchanged; only the app name and the new sections differ.
   reset** saves quota for the official refill, **use it all** refills as soon as
   a window runs dry. This view is read-only and cannot redeem a reset.
 - Shows prepaid balances (DeepSeek, OpenRouter, Moonshot, SiliconFlow) as money,
-  with an optional budget that
-  turns it into a ring, a menu bar percentage, and the same pace hints. The key
-  comes from `DEEPSEEK_API_KEY` or the login keychain and never leaves the
-  machine.
+  with an optional budget that turns it into a ring, a menu bar percentage, and
+  the same pace hints. Each key comes from that provider's environment variable
+  or the login keychain and never leaves the machine.
 - Supports OpenCode Go as a second quota source. It shows the 5-hour, weekly,
   and monthly Go meters with the same rings, pace hints, reset countdowns, and
   quota history, and keeps OpenCode's history in its own local partition.

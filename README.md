@@ -686,9 +686,12 @@ Backups larger than 512 MiB are currently unsupported.
   shown yet, and the OpenCode endpoints behind `experimental.usage.limits` may
   change between CLI releases.
 - Antigravity token, cache, and model statistics reflect local conversations on
-  this Mac (`~/.gemini/antigravity/brain`). Quota percentage rings and reset
-  countdowns appear when `agy` CLI's `statusLine` hook writes its JSON snapshot,
-  and are marked stale once the snapshot is older than 30 minutes.
+  this Mac (`~/.gemini/antigravity/brain`). When `agy` CLI's `statusLine` hook
+  writes its JSON snapshot, HalfTank displays those official quota windows and
+  marks them stale once older than 30 minutes; otherwise, it calculates the
+  Gemini and Chat/Claude 5-hour and weekly remaining-quota bars from local
+  0.1x cache-weighted equivalent token consumption (`input + 0.1 × cacheRead + output`)
+  against user-calibrated budgets in **Settings → General**.
 - Prepaid balances have no history chart and no low-balance notification yet,
   and a source needs a budget before a percentage exists at all.
 - The reset estimate is a community prediction built from public resets and

@@ -25,8 +25,12 @@ protocol UsageSource: ObservableObject where ObjectWillChangePublisher == Observ
     var pushNotificationService: PushNotificationService { get }
     /// Money balance for providers that report prepaid credit instead of windows.
     var balanceSnapshot: BalanceSnapshot? { get }
+    /// Detailed token, cache, and model telemetry for Antigravity.
+    var antigravityTelemetry: AntigravityTelemetrySnapshot? { get }
     /// Whether a time series exists to chart. A single balance point has none.
     var supportsQuotaHistory: Bool { get }
+    /// Whether daily token buckets exist to chart in Token Activity.
+    var supportsTokenActivity: Bool { get }
     /// Text the menu bar can draw when there is no percentage to show.
     var menuBarFallbackTitle: String? { get }
 
@@ -45,6 +49,8 @@ protocol UsageSource: ObservableObject where ObjectWillChangePublisher == Observ
 extension UsageSource {
     /// Quota providers without a money balance inherit these defaults.
     var balanceSnapshot: BalanceSnapshot? { nil }
+    var antigravityTelemetry: AntigravityTelemetrySnapshot? { nil }
     var supportsQuotaHistory: Bool { true }
+    var supportsTokenActivity: Bool { false }
     var menuBarFallbackTitle: String? { nil }
 }

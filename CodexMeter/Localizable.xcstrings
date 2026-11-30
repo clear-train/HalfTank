@@ -285,6 +285,75 @@
         }
       }
     },
+    "account.antigravity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · Local telemetry"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · 本地遥测"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · 本機遙測"
+          }
+        }
+      }
+    },
+    "account.antigravity_conversations_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · %lld sessions"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · %lld 个会话"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · %lld 個工作階段"
+          }
+        }
+      }
+    },
+    "account.antigravity_plan_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity · %@"
+          }
+        }
+      }
+    },
     "account.balance_needs_key_format": {
       "extractionState": "manual",
       "localizations": {
@@ -557,6 +626,351 @@
           "stringUnit": {
             "state": "translated",
             "value": "重試"
+          }
+        }
+      }
+    },
+    "antigravity.budget_mode_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining % uses 0.1x cache-weighted equivalent budgets."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上方剩余百分比按 0.1x 缓存权重折算本地等效消耗。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上方剩餘百分比依 0.1x 快取權重折算本機等效消耗。"
+          }
+        }
+      }
+    },
+    "antigravity.cache.hit_rate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Context cache hit rate"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下文缓存命中率"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下文快取命中率"
+          }
+        }
+      }
+    },
+    "antigravity.calibrate_action": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrate…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "校准额度…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "校準額度…"
+          }
+        }
+      }
+    },
+    "antigravity.cli.context_window": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI context window"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI 上下文窗口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI 上下文視窗"
+          }
+        }
+      }
+    },
+    "antigravity.cli.session_cost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated CLI session"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI 会话预估开销"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI 工作階段預估開銷"
+          }
+        }
+      }
+    },
+    "antigravity.empty_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Antigravity usage recorded yet. Token usage is read automatically from ~/.gemini/antigravity/brain; configure agy statusLine in Settings for quota rings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂未检测到 Antigravity 用量记录。桌面端与 IDE 的 Token 消耗会自动从 ~/.gemini/antigravity/brain 读取；如需官方额度环与重置倒计时，可在设置中配置 agy statusLine。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚無 Antigravity 用量記錄。桌面版與 IDE 的 Token 消耗會自動從 ~/.gemini/antigravity/brain 讀取；如需官方額度環與重置倒數，可在設定中設定 agy statusLine。"
+          }
+        }
+      }
+    },
+    "antigravity.models.scope.all": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部"
+          }
+        }
+      }
+    },
+    "antigravity.models.scope.thirty_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30天"
+          }
+        }
+      }
+    },
+    "antigravity.models.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Breakdown"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各模型消耗明细"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各模型消耗明細"
+          }
+        }
+      }
+    },
+    "antigravity.models.turns_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld turns"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 轮"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 輪"
+          }
+        }
+      }
+    },
+    "antigravity.overview.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Consumption"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token 消耗概览"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token 消耗概覽"
+          }
+        }
+      }
+    },
+    "antigravity.period.seven_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近 7 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近 7 天"
+          }
+        }
+      }
+    },
+    "antigravity.period.thirty_days": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近 30 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近 30 天"
+          }
+        }
+      }
+    },
+    "antigravity.period.today": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日"
+          }
+        }
+      }
+    },
+    "antigravity.tokens.breakdown_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input %@ · Cache %@ · Output %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 %@ · 缓存 %@ · 输出 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入 %@ · 快取 %@ · 輸出 %@"
           }
         }
       }
@@ -3552,13 +3966,13 @@
       }
     },
     "error.codex_home_signed_out": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Sign in with Codex in this account folder"
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -5964,6 +6378,121 @@
         }
       }
     },
+    "provider.antigravity.menubar_tokens_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tok"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tok"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tok"
+          }
+        }
+      }
+    },
+    "provider.antigravity.window.chat_5h": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 5-hour quota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 5 小时额度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 5 小時額度"
+          }
+        }
+      }
+    },
+    "provider.antigravity.window.chat_weekly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude weekly quota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 每周额度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 每週額度"
+          }
+        }
+      }
+    },
+    "provider.antigravity.window.gemini_5h": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 5-hour quota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 5 小时额度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 5 小時額度"
+          }
+        }
+      }
+    },
+    "provider.antigravity.window.gemini_weekly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini weekly quota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 每周额度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 每週額度"
+          }
+        }
+      }
+    },
     "provider.opencode_go.window.monthly": {
       "extractionState": "manual",
       "localizations": {
@@ -7251,13 +7780,13 @@
       }
     },
     "settings.accounts.add": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Add Codex Account…"
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -7272,13 +7801,13 @@
       }
     },
     "settings.accounts.add_message": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Choose the CODEX_HOME folder that holds this account's login."
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -7316,13 +7845,13 @@
       }
     },
     "settings.accounts.codex_name": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Codex"
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -7337,13 +7866,13 @@
       }
     },
     "settings.accounts.help": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Each Codex account is a separate CODEX_HOME folder. Sign in there once, then add it here. DeepSeek and OpenCode Go are optional sources: remove one to hide its tab and stop its requests, then add it back from this menu."
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -7358,13 +7887,13 @@
       }
     },
     "settings.accounts.remove": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Remove Account"
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -7379,13 +7908,13 @@
       }
     },
     "settings.accounts.section": {
-      "extractionState": "manual",
       "en": {
         "stringUnit": {
           "state": "translated",
           "value": "Accounts"
         }
       },
+      "extractionState": "manual",
       "zh-Hans": {
         "stringUnit": {
           "state": "translated",
@@ -7396,6 +7925,328 @@
         "stringUnit": {
           "state": "translated",
           "value": "帳號"
+        }
+      }
+    },
+    "settings.antigravity.budget.chat_5h": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 5-hour budget"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 5 小时预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 5 小時預算"
+          }
+        }
+      }
+    },
+    "settings.antigravity.budget.chat_weekly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude weekly budget"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 每周预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat / Claude 每週預算"
+          }
+        }
+      }
+    },
+    "settings.antigravity.budget.gemini_5h": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 5-hour budget"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 5 小时预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 5 小時預算"
+          }
+        }
+      }
+    },
+    "settings.antigravity.budget.gemini_weekly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini weekly budget"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 每周预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini 每週預算"
+          }
+        }
+      }
+    },
+    "settings.antigravity.budget.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache reads count at 0.1x weight (input + 0.1×cache + output). Enter the remaining % shown in Antigravity's Usage panel and click Calibrate to fit your plan automatically, or set 0 to hide a bar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下文缓存读取按 0.1x 权重折算（输入 + 0.1×缓存 + 输出）。输入你在 Antigravity 用量面板看到的当前剩余百分比并点击「一键校准」，即可自动反推贴合你套餐的上限；设为 0 可隐藏对应额度条。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上下文快取讀取依 0.1x 權重折算（輸入 + 0.1×快取 + 輸出）。輸入你在 Antigravity 用量面板看到的目前剩餘百分比並點擊「一鍵校準」，即可自動反推貼合你方案的上限；設為 0 可隱藏對應額度條。"
+          }
+        }
+      }
+    },
+    "settings.antigravity.budget.reset": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Default Budgets"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复默认预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢復預設預算"
+          }
+        }
+      }
+    },
+    "settings.antigravity.budgets_section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity Equivalent Budgets & Calibration (Million Tokens)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity 等效额度预算与一键校准（百万 Token）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antigravity 等效額度預算與一鍵校準（百萬 Token）"
+          }
+        }
+      }
+    },
+    "settings.antigravity.calibrate_button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrate"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一键校准"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一鍵校準"
+          }
+        }
+      }
+    },
+    "settings.antigravity.calibrate_full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At 100% remaining (0% used), consumption cannot yet infer a cap—use at least 1% first or enter a budget above."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余 100%（消耗 0%）时无法反推上限，请先消耗至少 1%（≤ 99%）后再校准，或直接在右侧填入预算。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 100%（消耗 0%）時無法反推上限，請先消耗至少 1%（≤ 99%）後再校準，或直接在右側填入預算。"
+          }
+        }
+      }
+    },
+    "settings.antigravity.calibrate_invalid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a remaining percentage between 0 and 99."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 0 到 99 之间的当前剩余百分比。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請輸入 0 到 99 之間的目前剩餘百分比。"
+          }
+        }
+      }
+    },
+    "settings.antigravity.calibrate_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actual remaining now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前面板实际剩余"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前面板實際剩餘"
+          }
+        }
+      }
+    },
+    "settings.antigravity.calibrate_no_usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No local usage recorded in this window yet—run a turn in this pool first or enter a budget manually."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前窗口内暂无该模型池的本地对话记录，请先调用一次后再校准，或直接手动填写预算。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前視窗內尚無該模型池的本機對話記錄，請先呼叫一次後再校準，或直接手動填寫預算。"
+          }
+        }
+      }
+    },
+    "settings.antigravity.calibrate_success_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrated upper limit to %@ M equivalent tokens."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已反推并更新上限为 %@ M 等效 Token。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已反推並更新上限為 %@ M 等效 Token。"
+          }
+        }
+      }
+    },
+    "settings.antigravity.observed_effective_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current window equivalent usage: %@ (input + 0.1×cache + output)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前窗口等效消耗：%@（输入 + 0.1×缓存 + 输出）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前視窗等效消耗：%@（輸入 + 0.1×快取 + 輸出）"
+          }
         }
       }
     },
@@ -8640,6 +9491,213 @@
         }
       }
     },
+    "settings.provider.antigravity_copied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已复制"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已複製"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_copy_config": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy agy statusLine Config"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制 agy statusLine 配置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製 agy statusLine 設定"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HalfTank reads local Antigravity transcripts read-only for token, cache, and per-model stats. Paste the statusLine snippet into ~/.gemini/antigravity-cli/settings.json to mirror agy CLI quota windows and reset times."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HalfTank 以只读方式读取本地 Antigravity 对话日志以统计 Token、缓存命中率与各模型明细。将上方片段粘入 ~/.gemini/antigravity-cli/settings.json 后，即可同步 agy CLI 的官方额度百分比与重置时间。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HalfTank 以唯讀方式讀取本機 Antigravity 對話日誌以統計 Token、快取命中率與各模型明細。將上方片段貼入 ~/.gemini/antigravity-cli/settings.json 後，即可同步 agy CLI 的官方額度百分比與重置時間。"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_logs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local transcripts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地对话日志"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本機對話日誌"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_logs_active_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld conversations detected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已识别 %lld 个会话"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已識別 %lld 個工作階段"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_logs_missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not found yet (~/.gemini/antigravity/brain)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未生成 (~/.gemini/antigravity/brain)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未產生 (~/.gemini/antigravity/brain)"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_statusline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI statusLine quota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI statusLine 额度快照"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI statusLine 額度快照"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_statusline_active_format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新于 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新於 %@"
+          }
+        }
+      }
+    },
+    "settings.provider.antigravity_statusline_missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not configured"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未配置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未設定"
+          }
+        }
+      }
+    },
     "settings.provider.open_console": {
       "extractionState": "manual",
       "localizations": {
@@ -9620,6 +10678,7 @@
       }
     },
     "settings.reset_strategy.bridge": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -9639,8 +10698,7 @@
             "value": "撐到重置"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "settings.reset_strategy.help": {
       "extractionState": "manual",
@@ -9666,6 +10724,7 @@
       }
     },
     "settings.reset_strategy.maximize": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -9685,10 +10744,10 @@
             "value": "盡量用完"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "settings.reset_strategy.section": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -9708,8 +10767,7 @@
             "value": "重置策略"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "settings.style.bar_below": {
       "extractionState": "stale",

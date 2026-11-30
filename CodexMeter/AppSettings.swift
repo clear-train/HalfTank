@@ -147,6 +147,7 @@ extension UsageProvider {
         switch self {
         case .codex: "Codex"
         case .openCodeGo: "OpenCode Go"
+        case .antigravity: "Antigravity"
         case .deepSeek: "DeepSeek"
         case .openRouter: "OpenRouter"
         case .moonshot: "Moonshot"
@@ -268,6 +269,26 @@ final class AppSettings: ObservableObject {
                 defaults.set(data, forKey: Keys.balanceBudgets)
             }
         }
+    }
+
+    /// Token budgets (in millions) that turn local Antigravity transcript usage
+    /// into Gemini and Chat/Claude 5h + weekly remaining-quota bars when official
+    /// `agy` CLI `statusLine` quota snapshots are absent.
+    @Published var antigravityBudgets: AntigravityQuotaBudgets {
+        didSet {
+            let normalized = antigravityBudgets.normalized()
+            if normalized != antigravityBudgets {
+                antigravityBudgets = normalized
+                return
+            }
+            if let data = try? JSONEncoder().encode(normalized) {
+                defaults.set(data, forKey: Keys.antigravityBudgets)
+            }
+        }
+    }
+
+    func resetAntigravityBudgets() {
+        antigravityBudgets = .defaultValue
     }
 
     func budget(for source: BalanceSource) -> Double {
@@ -423,6 +444,7 @@ final class AppSettings: ObservableObject {
         static let popoverContent = "popover.contentConfiguration"
         static let usageAccounts = "usage.accounts"
         static let usageAccountID = "usage.accountID"
+        static let didAutoDiscoverAntigravity = "usage.accounts.discoveredAntigravity"
         /// Pre-account release stored a single provider here.
         static let legacyUsageProvider = "usage.provider"
         static let openCodeGoChannel = "usage.openCodeGo.channel"
@@ -431,6 +453,7 @@ final class AppSettings: ObservableObject {
         static let resetSurgeStartedAt = "usage.resetSurge.startedAt"
         static let resetSurgeHours = "usage.resetSurge.hours"
         static let balanceBudgets = "usage.balance.budgets"
+        static let antigravityBudgets = "usage.antigravity.equivalentBudgets"
         /// Pre-2.1 single-provider key, migrated into `balanceBudgets`.
         static let legacyDeepSeekBudget = "usage.deepseek.budget"
         static let notificationsEnabled = "notificationsEnabled"
@@ -493,12 +516,25 @@ final class AppSettings: ObservableObject {
         } else {
             popoverContent = .defaultValue
         }
-        let storedAccounts: [StoredQuotaAccount]
+        var storedAccounts: [StoredQuotaAccount]
         if let data = defaults.data(forKey: Keys.usageAccounts),
            let decoded = try? JSONDecoder().decode([StoredQuotaAccount].self, from: data) {
             storedAccounts = Self.normalizedAccounts(decoded)
         } else {
             storedAccounts = StoredQuotaAccount.seededAccounts()
+        }
+        // Enable Antigravity once automatically when local transcripts exist on disk,
+        // while letting a later removal in Settings stay permanent.
+        if defaults === UserDefaults.standard,
+           !defaults.bool(forKey: Keys.didAutoDiscoverAntigravity),
+           FileManager.default.fileExists(atPath: AntigravityUsageReader.defaultBrainDirectoryURL().path) {
+            defaults.set(true, forKey: Keys.didAutoDiscoverAntigravity)
+            if !storedAccounts.contains(where: { $0.provider == .antigravity }) {
+                storedAccounts = Self.normalizedAccounts(storedAccounts + [.antigravityAccount()])
+                if let encoded = try? JSONEncoder().encode(storedAccounts) {
+                    defaults.set(encoded, forKey: Keys.usageAccounts)
+                }
+            }
         }
         accounts = storedAccounts
         // The assignment above does not fire `didSet` during initialization, so
@@ -545,6 +581,12 @@ final class AppSettings: ObservableObject {
         } else {
             let legacy = defaults.double(forKey: Keys.legacyDeepSeekBudget)
             balanceBudgets = legacy > 0 ? [BalanceSource.deepSeek.budgetKey: legacy] : [:]
+        }
+        if let data = defaults.data(forKey: Keys.antigravityBudgets),
+           let decoded = try? JSONDecoder().decode(AntigravityQuotaBudgets.self, from: data) {
+            antigravityBudgets = decoded.normalized()
+        } else {
+            antigravityBudgets = .defaultValue
         }
         notificationsEnabled = defaults.bool(forKey: Keys.notificationsEnabled)
         let storedThreshold = defaults.integer(forKey: Keys.notificationThreshold)

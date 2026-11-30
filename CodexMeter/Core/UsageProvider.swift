@@ -8,6 +8,7 @@ import Foundation
 nonisolated enum UsageProvider: String, CaseIterable, Codable, Identifiable, Sendable {
     case codex
     case openCodeGo
+    case antigravity
     /// Prepaid platform credit, read from a balance endpoint.
     case deepSeek
     case openRouter
@@ -30,6 +31,8 @@ nonisolated enum UsageProvider: String, CaseIterable, Codable, Identifiable, Sen
             self = .codex
         case "opencodego":
             self = .openCodeGo
+        case "antigravity", "agy":
+            self = .antigravity
         case "deepseek":
             self = .deepSeek
         case "openrouter":
@@ -49,7 +52,7 @@ nonisolated enum UsageProvider: String, CaseIterable, Codable, Identifiable, Sen
     /// Sources a user can add or remove from the account list. The default
     /// Codex login is always present, so it is not part of this list.
     static var optionalProviders: [UsageProvider] {
-        BalanceSource.allCases.map(balanceProvider(for:)) + [.openCodeGo]
+        BalanceSource.allCases.map(balanceProvider(for:)) + [.openCodeGo, .antigravity]
     }
 
     /// The balance descriptor behind a money-only provider, if any.
@@ -59,7 +62,7 @@ nonisolated enum UsageProvider: String, CaseIterable, Codable, Identifiable, Sen
         case .openRouter: return .openRouter
         case .moonshot: return .moonshot
         case .siliconFlow: return .siliconFlow
-        case .codex, .openCodeGo: return nil
+        case .codex, .openCodeGo, .antigravity: return nil
         }
     }
 
@@ -77,6 +80,7 @@ nonisolated enum UsageProvider: String, CaseIterable, Codable, Identifiable, Sen
         switch self {
         case .codex: "codex"
         case .openCodeGo: "opencode-go"
+        case .antigravity: "antigravity"
         case .deepSeek: "deepseek"
         case .openRouter: "openrouter"
         case .moonshot: "moonshot"

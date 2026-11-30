@@ -114,10 +114,11 @@ struct ContentView: View {
 
             Divider()
 
-            if service.isLoading && service.windows.isEmpty {
+            if service.isLoading && service.windows.isEmpty && service.antigravityTelemetry == nil {
                 loadingView
             } else if let errorMessage = service.errorMessage,
-                      service.windows.isEmpty {
+                      service.windows.isEmpty,
+                      service.antigravityTelemetry == nil {
                 errorView(errorMessage)
             } else if let balanceService = service.activeBalanceService,
                       service.balanceSnapshot == nil,
@@ -309,7 +310,9 @@ struct ContentView: View {
 
             switch section {
             case .quotaWindows:
-                return !visibleQuotaWindows.isEmpty || service.balanceSnapshot != nil
+                return !visibleQuotaWindows.isEmpty
+                    || service.balanceSnapshot != nil
+                    || service.antigravityTelemetry != nil
             case .resetCredits:
                 return service.rateLimitResetCredits != nil
             case .resetForecast:
@@ -406,6 +409,21 @@ struct ContentView: View {
                     if window.id != visibleQuotaWindows.last?.id {
                         Divider()
                     }
+                }
+
+                if let telemetry = service.antigravityTelemetry {
+                    if !visibleQuotaWindows.isEmpty {
+                        Divider()
+                    }
+
+                    AntigravityUsageSection(
+                        telemetry: telemetry,
+                        appearance: settings.developerAppearance,
+                        onOpenSettings: {
+                            openWindow(id: CodexMeterWindowID.settings)
+                            NSApplication.shared.activate(ignoringOtherApps: true)
+                        }
+                    )
                 }
             }
         }

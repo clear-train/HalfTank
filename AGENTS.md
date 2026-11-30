@@ -51,7 +51,10 @@ has changed.
 
 ## Architecture
 
-- `CodexMeterApp.swift` owns the `MenuBarExtra` and shared usage service.
+- `CodexMeterApp.swift` owns the `MenuBarExtra` and shared usage service, and
+  terminates any earlier running `com.github.cleartrain.HalfTank` process on
+  startup (`LSMultipleInstancesProhibited` is also set in `Info.plist`) so two
+  menu bar icons never coexist.
 - `ContentView.swift` renders quota details and user actions.
   Its quota and time progress bars use the same configurable status and time
   colors as the menu bar indicator. The popover also presents compact weekly
@@ -143,12 +146,15 @@ has changed.
   Codex accounts coexist because each one is a separate home directory and thus
   a separate `codex app-server` child with its own credentials. The default
   `~/.codex` account is not removable so the app always has one source. Every
-  balance source and OpenCode Go is optional: removing one hides its tab,
+  balance source, OpenCode Go, and Antigravity is optional: removing one hides its tab,
   stops its polling, and keeps it removed across launches, and Settings lists the
   missing ones under *Add a source…* so it can be restored without editing
   preferences. Removing a balance source keeps its stored API key, so re-adding
-  it resumes at once. `StoredQuotaAccount.normalized` keeps the default Codex
-  account first, OpenCode Go last, and the balance sources between them in
+  it resumes at once. When `~/.gemini/antigravity/brain` exists on disk,
+  `AppSettings` auto-adds Antigravity once (`usage.accounts.discoveredAntigravity`)
+  so existing installations surface it immediately without overriding a later
+  removal. `StoredQuotaAccount.normalized` keeps the default Codex
+  account first, OpenCode Go and Antigravity last, and the balance sources between them in
   `BalanceSource` order; it never re-adds a provider the user
   turned off, and drops duplicate identifiers, because one identifier owns
   one live service and one history partition. A Codex home without `auth.json`
@@ -175,6 +181,23 @@ has changed.
   `CodexUsageService` and records quota history under the OpenCode workspace key.
   Token activity and banked resets stay unavailable for providers that do not
   supply them; never fabricate either.
+- `Core/AntigravityModels.swift`, `Core/AntigravityUsageReader.swift`,
+  `AntigravityUsageService.swift`, and `AntigravityUsageSection.swift` implement
+  the Antigravity source. `AntigravityUsageReader` incrementally scans read-only
+  local conversation transcripts under `~/.gemini/antigravity/brain` (caching
+  unchanged files by modification date and size) to compute Today / 7d / 30d
+  token totals, context-cache hit rates, per-model Input / Cache Read / Output
+  breakdowns, and daily UTC buckets recorded into `UsageHistoryStore` under the
+  `antigravity` partition. When `agy` CLI's documented `statusLine` hook writes a
+  snapshot to `~/Library/Application Support/HalfTank/antigravity-statusline.json`,
+  `AntigravityStatusLineParser` maps its quota windows into `UsageWindow` rings
+  and marks them stale after 30 minutes without an update; otherwise,
+  `AntigravityQuotaBudgets` turns rolling 5-hour and 7-day Gemini and Chat/Claude
+  equivalent transcript consumption (`input + 0.1 * cacheRead + output`, with
+  one-click remaining-percentage calibration via `calibratedMillions`) into four
+  standard remaining-quota `UsageWindow`s (setting a pool budget to `0` hides
+  that bar). Never probe undocumented Antigravity language-server RPCs or read
+  Antigravity OAuth credentials.
 - `Core/ResetForecastModels.swift`, `Core/ResetForecastClient.swift`,
   `ResetForecastService.swift`, and `ResetForecastSection.swift` implement the
   opt-in community reset estimate. It is the only outbound third-party request in

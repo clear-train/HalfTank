@@ -15,6 +15,7 @@ nonisolated struct StoredQuotaAccount: Codable, Identifiable, Hashable, Sendable
 
     static let defaultCodexID = "codex-default"
     static let openCodeGoID = "opencode-go"
+    static let antigravityID = "antigravity"
     static let deepSeekID = "deepseek"
     static let openRouterID = "openrouter"
     static let moonshotID = "moonshot"
@@ -36,6 +37,10 @@ nonisolated struct StoredQuotaAccount: Codable, Identifiable, Hashable, Sendable
 
     static func openCodeGoAccount() -> StoredQuotaAccount {
         StoredQuotaAccount(id: openCodeGoID, provider: .openCodeGo, displayName: "OpenCode Go", codexHomeDirectoryPath: nil)
+    }
+
+    static func antigravityAccount() -> StoredQuotaAccount {
+        StoredQuotaAccount(id: antigravityID, provider: .antigravity, displayName: "Antigravity", codexHomeDirectoryPath: nil)
     }
 
     /// One implicit account per balance provider: the balance belongs to the
@@ -85,10 +90,11 @@ nonisolated struct StoredQuotaAccount: Codable, Identifiable, Hashable, Sendable
         }
         // Keep the display order stable: the default Codex login first, extra
         // Codex logins next, then the balance sources in a fixed order, and the
-        // subscription source last.
+        // subscription/agent sources last.
         let head = result.filter { $0.id == defaultCodexID }
-        let tail = result.filter { $0.id == openCodeGoID }
-        let middle = result.filter { $0.id != defaultCodexID && $0.id != openCodeGoID }
+        let trailingIDs = [openCodeGoID, antigravityID]
+        let tail = trailingIDs.compactMap { id in result.first { $0.id == id } }
+        let middle = result.filter { $0.id != defaultCodexID && !trailingIDs.contains($0.id) }
         let balanceIDs = BalanceSource.allCases.map(StoredQuotaAccount.identifier(for:))
         let codexExtras = middle.filter { !balanceIDs.contains($0.id) }
         let balances = balanceIDs.compactMap { id in middle.first { $0.id == id } }

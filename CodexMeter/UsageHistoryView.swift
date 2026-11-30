@@ -114,7 +114,9 @@ struct UsageHistoryView: View {
 
     private var cards: some View {
         VStack(alignment: .leading, spacing: 18) {
-            weeklyQuotaCard
+            if service.supportsQuotaHistory || !selectableWindows.isEmpty {
+                weeklyQuotaCard
+            }
             tokenActivityCard
             storageCard
 

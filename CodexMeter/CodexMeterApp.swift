@@ -15,6 +15,13 @@ struct CodexMeterApp: App {
     @StateObject private var updateChecker: UpdateChecker
 
     init() {
+        // Terminate any earlier HalfTank process (for example `/Applications/HalfTank.app`
+        // when launching a freshly built copy) so two menu bar items never coexist.
+        let currentPID = ProcessInfo.processInfo.processIdentifier
+        for running in NSRunningApplication.runningApplications(withBundleIdentifier: AppIdentity.bundleIdentifier)
+        where running.processIdentifier != currentPID {
+            running.terminate()
+        }
         // The rename moved both the bundle identifier and the data directory, so
         // pull the previous install's database and settings across once.
         AppIdentityMigration.migrateSupportDirectoryIfNeeded()

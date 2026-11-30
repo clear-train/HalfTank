@@ -14,6 +14,9 @@ struct AppSettingsView: View {
     @State private var actionError: String?
     @State private var balanceKeyDrafts: [String: String] = [:]
     @State private var balanceKeyErrors: [String: String] = [:]
+    @State private var copiedAntigravityConfig = false
+    @State private var calibrationDrafts: [String: String] = [:]
+    @State private var calibrationStatus: [String: (message: String, isError: Bool)] = [:]
 
     private let categories = [
         ("settings.category.general", "gearshape"),
@@ -121,12 +124,18 @@ struct AppSettingsView: View {
                         }
                     }
                 }
+                if service.activeAccount.provider == .antigravity {
+                    antigravityProviderControls
+                }
             }
             ForEach(BalanceSource.allCases, id: \.self) { source in
                 if let account = service.balanceAccount(for: source),
                    let balanceService = service.balanceService(for: account.id) {
                     balanceSettingsSection(source: source, balanceService: balanceService)
                 }
+            }
+            if service.accounts.contains(where: { $0.provider == .antigravity }) {
+                antigravityBudgetsSection
             }
             Section(L10n.string("settings.reset_strategy.section")) {
                 Picker(L10n.string("settings.reset_strategy.section"), selection: $settings.resetStrategy) {
@@ -258,9 +267,207 @@ struct AppSettingsView: View {
 
     private func accountTitle(_ account: StoredQuotaAccount) -> String {
         guard let remaining = service.remainingPercent(for: account.id) else {
+            if let fallback = service.fallbackTitle(for: account.id) {
+                return "\(account.displayName) · \(fallback)"
+            }
             return account.displayName
         }
         return "\(account.displayName) \(remaining)%"
+    }
+
+    @ViewBuilder
+    private var antigravityProviderControls: some View {
+        let telemetry = service.antigravity.telemetry
+        LabeledContent(L10n.string("settings.provider.antigravity_logs")) {
+            Text(
+                (telemetry?.hasTranscriptDirectory == true)
+                    ? L10n.format("settings.provider.antigravity_logs_active_format", telemetry?.conversationCount ?? 0)
+                    : L10n.string("settings.provider.antigravity_logs_missing")
+            )
+            .foregroundStyle(.secondary)
+        }
+        LabeledContent(L10n.string("settings.provider.antigravity_statusline")) {
+            Text(
+                telemetry?.statusLine.map {
+                    L10n.format("settings.provider.antigravity_statusline_active_format", L10n.formattedDateTime($0.updatedAt))
+                } ?? L10n.string("settings.provider.antigravity_statusline_missing")
+            )
+            .foregroundStyle(.secondary)
+        }
+        HStack(spacing: 8) {
+            Button(L10n.string("settings.provider.antigravity_copy_config")) {
+                let snippet = AntigravityStatusLineParser.recommendedSettingsSnippet(
+                    snapshotPath: service.antigravity.statusLineSnapshotPath
+                )
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(snippet, forType: .string)
+                copiedAntigravityConfig = true
+            }
+            if copiedAntigravityConfig {
+                Text(L10n.string("settings.provider.antigravity_copied"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        Text(L10n.string("settings.provider.antigravity_help"))
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var antigravityBudgetsSection: some View {
+        Section(L10n.string("settings.antigravity.budgets_section")) {
+            budgetCalibrationRow(
+                key: "gemini-5h",
+                title: L10n.string("settings.antigravity.budget.gemini_5h"),
+                pool: .gemini,
+                isWeekly: false,
+                value: $settings.antigravityBudgets.geminiFiveHourMillions
+            )
+            budgetCalibrationRow(
+                key: "gemini-weekly",
+                title: L10n.string("settings.antigravity.budget.gemini_weekly"),
+                pool: .gemini,
+                isWeekly: true,
+                value: $settings.antigravityBudgets.geminiWeeklyMillions
+            )
+            budgetCalibrationRow(
+                key: "chat-5h",
+                title: L10n.string("settings.antigravity.budget.chat_5h"),
+                pool: .chat,
+                isWeekly: false,
+                value: $settings.antigravityBudgets.chatFiveHourMillions
+            )
+            budgetCalibrationRow(
+                key: "chat-weekly",
+                title: L10n.string("settings.antigravity.budget.chat_weekly"),
+                pool: .chat,
+                isWeekly: true,
+                value: $settings.antigravityBudgets.chatWeeklyMillions
+            )
+            Button(L10n.string("settings.antigravity.budget.reset")) {
+                settings.resetAntigravityBudgets()
+                calibrationStatus.removeAll()
+            }
+            Text(L10n.string("settings.antigravity.budget.help"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func budgetCalibrationRow(
+        key: String,
+        title: String,
+        pool: AntigravityQuotaPool,
+        isWeekly: Bool,
+        value: Binding<Double>
+    ) -> some View {
+        let effectiveUsed = service.antigravity.telemetry?
+            .poolRolling
+            .consumption(pool: pool, isWeekly: isWeekly)
+            .tokens
+            .effectiveQuotaTokens ?? 0
+        let compactUsed = CompactTokenFormatter.string(effectiveUsed, locale: L10n.locale)
+
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                    Text(L10n.format("settings.antigravity.observed_effective_format", compactUsed))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                TextField("0", value: value, format: .number)
+                    .multilineTextAlignment(.trailing)
+                    .frame(width: 84)
+                Text("M")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: 6) {
+                Text(L10n.string("settings.antigravity.calibrate_label"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                TextField(
+                    "85",
+                    text: Binding(
+                        get: { calibrationDrafts[key] ?? "" },
+                        set: { calibrationDrafts[key] = $0 }
+                    )
+                )
+                .multilineTextAlignment(.trailing)
+                .frame(width: 54)
+                .controlSize(.small)
+
+                Text("%")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Button(L10n.string("settings.antigravity.calibrate_button")) {
+                    calibrateAntigravityBudget(
+                        key: key,
+                        pool: pool,
+                        isWeekly: isWeekly,
+                        observedEffectiveTokens: effectiveUsed
+                    )
+                }
+                .controlSize(.small)
+                .disabled((calibrationDrafts[key] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                Spacer()
+            }
+
+            if let status = calibrationStatus[key] {
+                Text(status.message)
+                    .font(.caption2)
+                    .foregroundStyle(status.isError ? .orange : .green)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func calibrateAntigravityBudget(
+        key: String,
+        pool: AntigravityQuotaPool,
+        isWeekly: Bool,
+        observedEffectiveTokens: Int64
+    ) {
+        let rawText = (calibrationDrafts[key] ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "%", with: "")
+        guard let remaining = Double(rawText) else {
+            calibrationStatus[key] = (L10n.string("settings.antigravity.calibrate_invalid"), true)
+            return
+        }
+
+        switch AntigravityQuotaBudgets.calibratedMillions(
+            observedEffectiveTokens: observedEffectiveTokens,
+            currentRemainingPercent: remaining
+        ) {
+        case .success(let millions):
+            var updated = settings.antigravityBudgets
+            updated.setBudgetMillions(millions, pool: pool, isWeekly: isWeekly)
+            settings.antigravityBudgets = updated
+            calibrationDrafts[key] = ""
+            let formatted = String(format: "%.2f", locale: L10n.locale, millions)
+            calibrationStatus[key] = (
+                L10n.format("settings.antigravity.calibrate_success_format", formatted),
+                false
+            )
+        case .failure(.invalidRemainingPercent):
+            calibrationStatus[key] = (L10n.string("settings.antigravity.calibrate_invalid"), true)
+        case .failure(.alreadyFull):
+            calibrationStatus[key] = (L10n.string("settings.antigravity.calibrate_full"), true)
+        case .failure(.noRecentUsage):
+            calibrationStatus[key] = (L10n.string("settings.antigravity.calibrate_no_usage"), true)
+        }
     }
 
     /// Sources the user removed and can add back without restarting the app.

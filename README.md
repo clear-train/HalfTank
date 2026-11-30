@@ -6,10 +6,11 @@
 
 HalfTank is a native macOS menu bar app that keeps your AI subscription limits
 visible at a glance. One menu bar icon follows Codex quota, OpenCode Go limits,
-and the prepaid balances of DeepSeek, OpenRouter, Moonshot, and SiliconFlow, with
-the same rings, history, and pace hints for all of them.
+Google Antigravity telemetry and CLI quota, and the prepaid balances of DeepSeek,
+OpenRouter, Moonshot, and SiliconFlow, with the same rings, history, and pace
+hints for all of them.
 
-> 中文简介：一个常驻菜单栏的额度看板，同时盯 Codex 的 5 小时/每周额度、OpenCode Go 的三档额度，以及 DeepSeek、OpenRouter、Moonshot、SiliconFlow 的账户余额。所有凭据只留在本机，不抓网页、不存 token。
+> 中文简介：一个常驻菜单栏的额度看板，同时盯 Codex 的 5 小时/每周额度、OpenCode Go 的三档额度、Antigravity 的本地 Token / 缓存 / 模型消耗与 CLI 额度，以及 DeepSeek、OpenRouter、Moonshot、SiliconFlow 的账户余额。所有凭据只留在本机，不抓网页、不存 token。
 
 ## Supported sources
 
@@ -17,6 +18,7 @@ the same rings, history, and pace hints for all of them.
 | --- | --- | --- |
 | **Codex** | 5-hour and weekly windows, reset countdowns, banked resets, exhaustion projection, community reset estimate | Codex App Server, already signed in |
 | **OpenCode Go** | 5-hour, weekly, and monthly Go meters | The OpenCode CLI's own login, read-only |
+| **Antigravity** | Gemini & Chat/Claude 5-hour and weekly remaining-quota bars (official `agy` `statusLine` or configurable local token budgets), Today / 7d / 30d consumption, cache hit rate, per-model breakdown, 30-day Token Activity | Local `~/.gemini/antigravity/brain` transcripts (read-only) + optional `agy` `statusLine` JSON |
 | **DeepSeek** | Prepaid balance in ¥ or $, optional budget ring | `DEEPSEEK_API_KEY` or the login keychain |
 | **OpenRouter** | Credit balance after usage, in $ | `OPENROUTER_API_KEY` or the login keychain |
 | **Moonshot** | Balance with cash and voucher split | `MOONSHOT_API_KEY` or the login keychain |
@@ -579,6 +581,12 @@ verification checklist, and planned developer customization options.
   or HTTPS quota response is kept: the three meter percentages and their reset
   times. OpenCode Go history is separated from Codex history by a prefixed
   account key, and CSV exports never include that key.
+- For Antigravity, HalfTank reads local `transcript.jsonl` files under
+  `~/.gemini/antigravity/brain` read-only and aggregates only token counts,
+  model identifiers, and turn timestamps—never conversation prompts, replies, or
+  credentials. Optional `agy` CLI quota windows come from a local `statusLine`
+  JSON snapshot in `~/Library/Application Support/HalfTank/antigravity-statusline.json`
+  with zero outbound network requests.
 
 App Sandbox is currently disabled because HalfTank must launch the user's
 local Codex executable. This should be reviewed deliberately before any future
@@ -677,6 +685,10 @@ Backups larger than 512 MiB are currently unsupported.
   expose. Per-model Go budgets, extra-usage spending, and token activity are not
   shown yet, and the OpenCode endpoints behind `experimental.usage.limits` may
   change between CLI releases.
+- Antigravity token, cache, and model statistics reflect local conversations on
+  this Mac (`~/.gemini/antigravity/brain`). Quota percentage rings and reset
+  countdowns appear when `agy` CLI's `statusLine` hook writes its JSON snapshot,
+  and are marked stale once the snapshot is older than 30 minutes.
 - Prepaid balances have no history chart and no low-balance notification yet,
   and a source needs a budget before a percentage exists at all.
 - The reset estimate is a community prediction built from public resets and

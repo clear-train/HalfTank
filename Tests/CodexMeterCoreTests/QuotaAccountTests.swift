@@ -108,6 +108,11 @@ final class QuotaAccountTests: XCTestCase {
             let provider = try JSONDecoder().decode(UsageProvider.self, from: payload)
             XCTAssertEqual(provider, .openCodeGo, "failed for \(raw)")
         }
+        for raw in ["antigravity", "Antigravity", "agy", "AGY"] {
+            let payload = Data(("\"" + raw + "\"").utf8)
+            let provider = try JSONDecoder().decode(UsageProvider.self, from: payload)
+            XCTAssertEqual(provider, .antigravity, "failed for \(raw)")
+        }
         let codex = try JSONDecoder().decode(UsageProvider.self, from: Data(#""Codex""#.utf8))
         XCTAssertEqual(codex, .codex)
     }

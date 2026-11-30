@@ -9,6 +9,7 @@ import Foundation
 @MainActor
 final class UsageCoordinator: ObservableObject {
     let openCodeGo: OpenCodeGoUsageService
+    let antigravity: AntigravityUsageService
     /// Prepaid balance sources; money-only unless the user configured a budget.
     private var balanceServices: [BalanceSource: BalanceUsageService]
     /// Opt-in community reset estimate; it refreshes only when the popover opens
@@ -41,6 +42,11 @@ final class UsageCoordinator: ObservableObject {
             settings: settings,
             history: history,
             autostart: enabledProviders.contains(.openCodeGo)
+        )
+        self.antigravity = AntigravityUsageService(
+            settings: settings,
+            history: history,
+            autostart: enabledProviders.contains(.antigravity)
         )
         var balances: [BalanceSource: BalanceUsageService] = [:]
         for source in BalanceSource.allCases
@@ -75,6 +81,11 @@ final class UsageCoordinator: ObservableObject {
                 }
             }
             .store(in: &observations)
+        settings.$antigravityBudgets
+            .sink { [weak self] budgets in
+                self?.antigravity.applyBudgets(budgets)
+            }
+            .store(in: &observations)
 
         // Activate after StateObject construction completes on the main run loop.
         Task { @MainActor [weak self] in
@@ -97,6 +108,7 @@ final class UsageCoordinator: ObservableObject {
         switch account.provider {
         case .codex: return codexServices[accountID]
         case .openCodeGo: return openCodeGo
+        case .antigravity: return antigravity
         default:
             guard let source = account.provider.balanceSource else { return nil }
             return balanceServices[source]
@@ -178,6 +190,8 @@ final class UsageCoordinator: ObservableObject {
         switch provider {
         case .openCodeGo:
             account = .openCodeGoAccount()
+        case .antigravity:
+            account = .antigravityAccount()
         case .codex:
             return nil
         default:
@@ -212,6 +226,8 @@ final class UsageCoordinator: ObservableObject {
             codexServices.removeValue(forKey: id)
         case .openCodeGo:
             openCodeGo.deactivate()
+        case .antigravity:
+            antigravity.deactivate()
         default:
             if let source = account.provider.balanceSource {
                 balanceServices[source]?.deactivate()
@@ -274,9 +290,7 @@ final class UsageCoordinator: ObservableObject {
 
     // MARK: - Forwarded surface
 
-    /// Token Activity reads Codex App Server usage buckets, which no other
-    /// provider can supply.
-    var supportsTokenActivity: Bool { activeAccount.provider == .codex }
+    var supportsTokenActivity: Bool { activeSource.supportsTokenActivity }
 
     var windows: [UsageWindow] { activeSource.windows }
     var planType: String? { activeSource.planType }
@@ -296,6 +310,7 @@ final class UsageCoordinator: ObservableObject {
     var accountDescription: String { activeSource.accountDescription }
     var pushNotificationService: PushNotificationService { activeSource.pushNotificationService }
     var balanceSnapshot: BalanceSnapshot? { activeSource.balanceSnapshot }
+    var antigravityTelemetry: AntigravityTelemetrySnapshot? { activeSource.antigravityTelemetry }
 
     /// The live money-only service behind an account, when it has one; the
     /// settings pane uses it to save keys and budgets per source.

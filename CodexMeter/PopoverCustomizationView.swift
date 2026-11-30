@@ -209,9 +209,16 @@ private struct PopoverContentPreview: View {
         visibleSections.flatMap { section -> [PreviewRow] in
             switch section {
             case .quotaWindows:
-                return configuration.visibleQuotaWindows(from: service.windows).map {
+                let windowRows = configuration.visibleQuotaWindows(from: service.windows).map {
                     PreviewRow(title: $0.name, symbolName: "gauge.with.dots.needle.50percent")
                 }
+                if service.antigravityTelemetry != nil {
+                    return windowRows + [PreviewRow(
+                        title: L10n.string("antigravity.overview.title"),
+                        symbolName: "sparkles"
+                    )]
+                }
+                return windowRows
             case .resetCredits:
                 return [PreviewRow(
                     title: section.localizedName,

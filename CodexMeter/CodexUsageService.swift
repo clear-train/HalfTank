@@ -17,6 +17,7 @@ final class CodexUsageService: ObservableObject, UsageSource {
     @Published private(set) var isTokenUsageUnavailable = false
     @Published private(set) var tokenUsageErrorMessage: String?
     @Published private(set) var rateLimitResetCredits: CodexRateLimitResetCreditsSummary?
+    let supportsTokenActivity = true
 
     private enum RequestKind: Equatable {
         case initialize

@@ -12,13 +12,14 @@ struct AntigravityUsageSection: View {
 
     let telemetry: AntigravityTelemetrySnapshot
     let appearance: MenuBarAppearance
+    var showsBudgetHint: Bool = false
     var onOpenSettings: (() -> Void)? = nil
     @State private var modelScope: ModelScope = .thirtyDays
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if !telemetry.hasOfficialQuotaWindows {
+            if showsBudgetHint && !telemetry.hasOfficialQuotaWindows {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(L10n.string("antigravity.budget_mode_hint"))
                         .font(.caption2)

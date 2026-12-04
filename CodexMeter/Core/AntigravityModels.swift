@@ -93,19 +93,19 @@ nonisolated struct AntigravityQuotaBudgets: Codable, Equatable, Sendable {
     var chatWeeklyMillions: Double
 
     static let defaultValue = AntigravityQuotaBudgets(
-        geminiFiveHourMillions: 40,
-        geminiWeeklyMillions: 200,
-        chatFiveHourMillions: 20,
-        chatWeeklyMillions: 100
+        geminiFiveHourMillions: 0,
+        geminiWeeklyMillions: 0,
+        chatFiveHourMillions: 0,
+        chatWeeklyMillions: 0
     )
 
     static let maximumMillions: Double = 100_000
 
     init(
-        geminiFiveHourMillions: Double = 40,
-        geminiWeeklyMillions: Double = 200,
-        chatFiveHourMillions: Double = 20,
-        chatWeeklyMillions: Double = 100
+        geminiFiveHourMillions: Double = 0,
+        geminiWeeklyMillions: Double = 0,
+        chatFiveHourMillions: Double = 0,
+        chatWeeklyMillions: Double = 0
     ) {
         self.geminiFiveHourMillions = Self.clamp(geminiFiveHourMillions)
         self.geminiWeeklyMillions = Self.clamp(geminiWeeklyMillions)

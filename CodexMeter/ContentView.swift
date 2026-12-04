@@ -419,6 +419,7 @@ struct ContentView: View {
                     AntigravityUsageSection(
                         telemetry: telemetry,
                         appearance: settings.developerAppearance,
+                        showsBudgetHint: !visibleQuotaWindows.isEmpty,
                         onOpenSettings: {
                             openWindow(id: CodexMeterWindowID.settings)
                             NSApplication.shared.activate(ignoringOtherApps: true)

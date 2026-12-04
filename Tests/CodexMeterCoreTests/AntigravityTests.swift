@@ -107,6 +107,12 @@ final class AntigravityTests: XCTestCase {
         XCTAssertEqual(snapshot.tokenUsage.summary.currentStreakDays, 2)
         XCTAssertEqual(snapshot.tokenUsage.summary.longestRunningTurnSeconds, 120)
 
+        // Default budgets are disabled (0) so no synthetic 5h/weekly bars appear
+        // unless official statusLine quota exists or the user configures a budget.
+        XCTAssertTrue(
+            snapshot.resolvedWindows(budgets: .defaultValue, names: .englishDefaults).isEmpty
+        )
+
         let budgets = AntigravityQuotaBudgets(
             geminiFiveHourMillions: 6.5,
             geminiWeeklyMillions: 13.0,
